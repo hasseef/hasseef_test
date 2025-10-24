@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>منصة حصيف الوطنية للتكامل التنموي – الإصدار التشغيلي التجريبي (2025)</title>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0B3B74">
 <style>
 :root{--royal:#0B3B74;--gold:#D4AF37;--accent:#1e40af;--slate:#0f172a;--muted:#475569;--bg:#F6F7F9;--border:#e2e8f0}
@@ -46,6 +45,7 @@ a{color:var(--royal);text-decoration:none}button{cursor:pointer}
 .toast{position:fixed;inset-inline:0;top:72px;display:flex;justify-content:center;z-index:60}
 .toast > div{background:#0ea5a4;color:#fff;font-weight:900;border-radius:14px;padding:12px 18px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
 .headerRow{display:flex;justify-content:space-between;align-items:center}
+.input{width:100%;border:1px solid var(--border);border-radius:10px;padding:10px 12px}
 </style>
 </head>
 <body>
@@ -415,7 +415,7 @@ a{color:var(--royal);text-decoration:none}button{cursor:pointer}
   </div>
 </footer>
 
-<!-- MODALS -->
+<!-- MODAL -->
 <div class="modal" id="agreementModal">
   <div class="box">
     <h4>الاتفاقية الرقمية</h4>
@@ -428,10 +428,12 @@ a{color:var(--royal);text-decoration:none}button{cursor:pointer}
   </div>
 </div>
 
+<!-- Chart.js (خارجي صغير) -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
 <script>
 /* ===== Opening fade ===== */
-setTimeout(()=>{const o=document.getElementById('opening');o?.parentNode?.removeChild(o)},3000);
+setTimeout(()=>{const o=document.getElementById('opening');o?.parentNode?.removeChild(o)},2500);
 
 /* ===== i18n ===== */
 const i18n={ar:{home:"الرئيسية",about:"عن المنصة",accounts:"الحسابات",govValue:"القيمة الحكومية",subscriptions:"الاشتراكات",sponsors:"الرعاة",support:"الدعم",policies:"السياسات",contact:"اتصل بنا",download:"تحميل الوثيقة الرسمية",login:"تسجيل الدخول",map:"الخرائط",docs:"الوثائق",funding:"التمويل/الرعايات",admin:"الإدارة",register:"تسجيل"},en:{home:"Home",about:"About",accounts:"Accounts",govValue:"Gov Added Value",subscriptions:"Subscriptions",sponsors:"Sponsors",support:"Support",policies:"Policies",contact:"Contact",download:"Download Official Document",login:"Sign In",map:"Maps",docs:"Documents",funding:"Funding/Sponsorship",admin:"Admin",register:"Register"}};
@@ -450,7 +452,7 @@ window.addEventListener('hashchange',route);route();
 /* ===== Icons ===== */ const ico={person:'👤',bldg:'🏢',gov:'🏛️',uni:'🎓',heart:'💗',handshake:'🤝',cog:'⚙️',map:'🗺️'};
 
 /* ===== GOV VALUE ===== */
-window.govValues=[
+const govValues=[
  {id:'mep',name:'وزارة الاقتصاد والتخطيط',brief:'مواءمة الأداء الوطني',detail:'ربط المبادرات بمؤشرات الرؤية وتحليل الفجوات وإصدار تقارير موحدة.'},
  {id:'mof',name:'وزارة المالية',brief:'كفاءة الإنفاق',detail:'تتبع التمويل التنموي وتحسين العائد عبر محفظة المنح والاستثمار والاشتراك والرعاية.'},
  {id:'moi',name:'وزارة الداخلية (إمارات المناطق)',brief:'تكامل المناطق',detail:'تقارير مكانية موحدة للمناطق وإدارة المشاريع والموافقات.'},
@@ -461,8 +463,8 @@ window.govValues=[
  {id:'monshaat',name:'منشآت',brief:'دعم المنشآت الصغيرة',detail:'تحفيز الشركات الصغيرة عبر الرعاية والاستثمار.'}
 ];
 function renderGovCards(){document.getElementById('govValueCards').innerHTML=govValues.map(v=>`<div class="tile"><div class="icon">${ico.bldg}</div><div><h4>${v.name}</h4><p class="small">${v.brief}</p><p><button class="badge" onclick="showValue('${v.id}')">عرض التفاصيل</button></p></div></div>`).join('');}
-function showValue(id){const m=document.getElementById('agreementModal');m.querySelector('h4').textContent=govValues.find(x=>x.id===id).name;m.querySelector('.card p').textContent=govValues.find(x=>x.id===id).detail;m.style.display='flex';document.getElementById('agreeCancel').onclick=()=>m.style.display='none';document.getElementById('agreeAccept').onclick=()=>m.style.display='none';}
-function renderGovTable(){const tb=document.querySelector('#tblGV tbody');tb.innerHTML='';(govValues||[]).forEach(v=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${v.name}</td><td>${v.brief}</td><td>${v.detail}</td>`;tb.appendChild(tr);});}
+function showValue(id){const m=document.getElementById('agreementModal');const v=govValues.find(x=>x.id===id);m.querySelector('h4').textContent=v.name;m.querySelector('.card p').textContent=v.detail;m.style.display='flex';document.getElementById('agreeCancel').onclick=()=>m.style.display='none';document.getElementById('agreeAccept').onclick=()=>m.style.display='none';}
+function renderGovTable(){const tb=document.querySelector('#tblGV tbody');tb.innerHTML='';govValues.forEach(v=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${v.name}</td><td>${v.brief}</td><td>${v.detail}</td>`;tb.appendChild(tr);});}
 function filterGovTable(){const q=document.getElementById('q').value.trim().toLowerCase();document.querySelectorAll('#tblGV tbody tr').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(q)?'':'none');}
 
 /* ===== Accounts ===== */
@@ -482,11 +484,13 @@ function openAgreement(onAccept){const modal=document.getElementById('agreementM
 function loginAs(account){openAgreement(()=>{localStorage.setItem('account',account);location.hash=(account==='admin')?'admin':'dashboard';});}
 
 /* ===== Local DB ===== */
-const DB_KEY='hasseef_db_onefile_v6_pwa';
+const DB_KEY='hasseef_db_singlefile_v7';
 const db={load(){try{return JSON.parse(localStorage.getItem(DB_KEY))||{projects:[],opps:[],wallet:[],speakers:[],facilities:[],coop:[],wf:[],users:[],roles:{Admin:'read,create,update,approve,integrate,delete',Manager:'read,create,update,approve',Operator:'read,create,update',Observer:'read'}}}catch(e){return {projects:[],opps:[],wallet:[],speakers:[],facilities:[],coop:[],wf:[],users:[],roles:{}}}},save(d){localStorage.setItem(DB_KEY,JSON.stringify(d))}};
 let state=db.load();
 
 /* ===== Dashboard ===== */
+function $(sel){return document.querySelector(sel);}
+function val(id){return (document.getElementById(id)?.value||'').trim()}
 function renderDashboard(){const acc=localStorage.getItem('account')||'individual';const meta=accounts.find(a=>a.key===acc)||accounts[0];$('#dashTitle').textContent='لوحة حساب: '+meta.name;$('#dashDesc').textContent=meta.desc;const tabs=$('#dashTabs');tabs.innerHTML='';(meta.tabs||[]).forEach((t,i)=>tabs.insertAdjacentHTML('beforeend',`<button class="badge ${i===0?'active':''}" data-t="${t}" onclick="switchTab('${t}')">${t}</button>`));document.querySelectorAll('#dashContent>[data-tab]').forEach(x=>x.classList.add('hidden'));if(meta.tabs?.[0]) document.querySelector(`#dashContent [data-tab="${meta.tabs[0]}"]`)?.classList.remove('hidden');fillTables();enforcePerms();}
 function initDashTabs(){const acc=localStorage.getItem('account')||'individual';const meta=accounts.find(a=>a.key===acc)||accounts[0];(meta.tabs||[]).forEach((t,i)=>{if(i===0)switchTab(t);});}
 function switchTab(t){document.querySelectorAll('#dashContent>[data-tab]').forEach(x=>x.classList.toggle('hidden',x.getAttribute('data-tab')!==t));document.querySelectorAll('#dashTabs .badge').forEach(x=>x.classList.toggle('active',x.getAttribute('data-t')===t));}
@@ -507,7 +511,6 @@ function dbAdd(key){
   if(key==='coop'){const r={org:val('c_org'),title:val('c_title'),months:+val('c_months')||0,status:val('c_status'),id:Date.now()};if(!r.title)return alert('أدخل المسمى');state.coop.unshift(r);}
   db.save(state);fillTables();enforcePerms();
 }
-function val(id){return (document.getElementById(id)?.value||'').trim()}
 function delRow(key,i){state[key].splice(i,1);db.save(state);fillTables();enforcePerms();}
 
 /* ===== Admin ===== */
@@ -525,7 +528,7 @@ function wfNext(i){if(state.wf[i].stage<wfStages.length-1){state.wf[i].stage++;w
 function wfDel(i){state.wf.splice(i,1);wfSave();wfRender();}
 
 /* ===== Support ===== */
-const ticketsKey='tickets_onefile_v6';const tickets=JSON.parse(localStorage.getItem(ticketsKey)||'[]');
+const ticketsKey='tickets_single_v7';const tickets=JSON.parse(localStorage.getItem(ticketsKey)||'[]');
 function renderTickets(){const tb=$('#tickets tbody');if(!tb)return;tb.innerHTML='';tickets.forEach(t=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${t.t}</td><td>${t.p}</td><td>${t.s}</td>`;tb.appendChild(tr);});}
 function addTicket(){tickets.push({t:$('#s1').value,p:$('#s2').value,s:'مفتوحة'});localStorage.setItem(ticketsKey,JSON.stringify(tickets));renderTickets();}renderTickets();
 
@@ -534,15 +537,15 @@ function downloadOfficialDoc(){
   const lang=currentLang();
   const title=(lang==='ar'?'الوثيقة الرسمية لمنصة حصيف — نموذج أولي تشغيلي':'Hasseef Official Document — Operational Prototype');
   const body=(lang==='ar'
-    ? 'هذه نسخة توضيحية تشغيلية مولّدة داخل المتصفح للعرض فقط.\nالمنصة: حصيف — تكامل تنموي وطني.\nالشعارات والروابط مفعلة، والخدمات تجريبية محلية.'
-    : 'This is a browser-generated demo document for presentation only.\nPlatform: Hasseef — National Developmental Integration.\nLogos and links are active, services are local mock.');
+    ? 'هذه نسخة توضيحية تشغيلية مولّدة داخل المتصفح للعرض فقط.\\nالمنصة: حصيف — تكامل تنموي وطني.\\nالشعارات والروابط مفعلة، والخدمات تجريبية محلية.'
+    : 'This is a browser-generated demo document for presentation only.\\nPlatform: Hasseef — National Developmental Integration.\\nLogos and links are active, services are local mock.');
   const content=`%PDF-1.4
 1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj
 2 0 obj<</Type/Pages/Count 1/Kids[3 0 R]>>endobj
 3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>endobj
 4 0 obj<</Length ${(title.length+body.length+200)}>>stream
 BT /F1 18 Tf 50 780 Td (${title}) Tj
-/F1 12 Tf 50 750 Td (${body.replace(/\n/g,' \\n ')}) Tj ET
+/F1 12 Tf 50 750 Td (${body}) Tj ET
 endstream endobj
 5 0 obj<</Type/Font/Subtype/Type1/Name/F1/BaseFont/Helvetica>>endobj
 xref 0 6
@@ -560,7 +563,7 @@ startxref
 }
 function renderDocs(){const docs=[{name:'الوثيقة الرسمية الرئيسية',act:downloadOfficialDoc},{name:'الملف القانوني والاستراتيجي (نموذج)',act:downloadOfficialDoc},{name:'وثيقة النظام التنفيذي والتقني (نموذج)',act:downloadOfficialDoc}];const el=document.getElementById('docsList');if(!el)return;el.innerHTML=docs.map(d=>`<div class="card"><h4>${d.name}</h4><p class="small">PDF</p><button class="btn" onclick="(${d.act.toString()})();">تحميل</button></div>`).join('');}
 
-/* ===== Charts + Map ===== */
+/* ===== KPIs & Map ===== */
 let mapChart;
 const regions=[{id:'Hail',name:'حائل',jobs:72,grants:18,vols:220,dist:[12,18,22,10,8,20]},{id:'Riyadh',name:'الرياض',jobs:310,grants:95,vols:920,dist:[20,28,34,12,10,26]},{id:'Makkah',name:'مكة المكرمة',jobs:280,grants:88,vols:840,dist:[18,26,30,11,9,22]},{id:'Madinah',name:'المدينة المنورة',jobs:130,grants:42,vols:410,dist:[10,14,18,8,6,12]},{id:'Eastern',name:'الشرقية',jobs:260,grants:74,vols:700,dist:[16,24,28,10,8,18]}];
 function renderMap(){const sel=$('#regionSel');if(!sel)return;sel.innerHTML=regions.map(r=>`<option value="${r.id}">${r.name}</option>`).join('');sel.onchange=()=>updateRegion(sel.value);updateRegion(regions[0].id);}
@@ -576,62 +579,40 @@ function enforcePerms(){document.querySelectorAll('[data-need]').forEach(el=>{co
 /* ===== Register ===== */
 function doRegister(){const type=val('regType');const name=(val('regName')||'Admin');const email=val('regEmail');const role=val('regRole');const agree=document.getElementById('regAgree').checked;if(!agree)return alert('الرجاء الموافقة على الاتفاقية');state.users=state.users||[];state.users.unshift({name,role,account:type,email});db.save(state);localStorage.setItem('account',type);location.hash='#dashboard';const msg=document.getElementById('regMsg');msg.classList.remove('hidden');msg.textContent='تم إنشاء الحساب (محلي).';}
 
-/* ===== Seed ===== */
+/* ===== Users seed ===== */
 document.addEventListener('DOMContentLoaded',()=>{ if(!state.users?.length){state.users=[{name:'Admin',role:'Admin',account:'admin',email:'admin@example.com'}];db.save(state);} });
 
-/* ===== Helpers ===== */
-function $(sel){return document.querySelector(sel);}
-</script>
+/* ===== Toast remove on load ===== */
+setTimeout(()=>{const o=document.getElementById('opening');o?.parentNode?.removeChild(o)},2500);
 
-<!-- ADMIN SECTION -->
-<section id="admin" class="kit">
-  <div class="container">
-    <div class="grid grid-3">
-      <div class="card">
-        <h4>إدارة المستخدمين</h4>
-        <div class="row">
-          <div><label>الاسم</label><input class="input" id="uName" placeholder="اسم المستخدم"></div>
-          <div><label>الدور</label><select class="input" id="uRole"><option>Admin</option><option>Manager</option><option>Operator</option><option>Observer</option></select></div>
-        </div>
-        <div class="row">
-          <div><label>الحساب</label><select class="input" id="uAccount">
-            <option>individual</option><option>private</option><option>nonprofit</option><option>universities</option>
-            <option>government</option><option>donors</option><option>partners</option><option>dev_authorities</option>
-          </select></div>
-          <div style="display:flex;align-items:end"><button class="btn" data-need="create" onclick="addUser()">إضافة</button></div>
-        </div>
-        <hr>
-        <table class="table" id="usersTbl"><thead><tr><th>الاسم</th><th>الدور</th><th>الحساب</th><th></th></tr></thead><tbody></tbody></table>
-      </div>
-      <div class="card">
-        <h4>طبقات الصلاحيات</h4>
-        <p class="small">تحرير الصلاحيات لكل دور (عرض تجريبي).</p>
-        <div class="row">
-          <div><label>الدور</label><select class="input" id="roleSel"><option>Admin</option><option>Manager</option><option>Operator</option><option>Observer</option></select></div>
-          <div><label>الصلاحيات</label><input class="input" id="rolePerms" placeholder="مثال: قراءة، إنشاء، اعتماد، تكامل"></div>
-        </div>
-        <div style="margin-top:8px"><button class="btn" data-need="update" onclick="saveRole()">حفظ</button></div>
-        <hr><pre id="rolesOut" class="small" style="white-space:pre-wrap"></pre>
-      </div>
-      <div class="card">
-        <h4>تصدير تقرير القيمة الحكومية</h4>
-        <p class="small">CSV — للاستخدام التحليلي.</p>
-        <button class="btn" data-need="read" onclick="exportValueReport()">تصدير CSV</button>
-        <div id="exportHint" class="small"></div>
-      </div>
-    </div>
-  </div>
-</section>
-<script>
-function exportValueReport(){
-  const data=(govValues||[]).map(v=>`${v.name},${v.brief},${v.detail.replace(/\n/g,' ')}`);
-  const csv="name,brief,detail\n"+data.join("\n");
-  const blob=new Blob([csv],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Gov_Added_Value_Report.csv';a.click();
-  const hint=document.getElementById('exportHint');if(hint)hint.textContent='تم إنشاء التقرير (CSV).';
-}
+/* ===== PWA (inline manifest + inline SW via Blob) ===== */
+(function(){
+  // Manifest inline
+  const manifest = {
+    name: "منصة حصيف الوطنية للتكامل التنموي – الإصدار التشغيلي التجريبي (2025)",
+    short_name: "حصيف",
+    lang: "ar", dir: "rtl",
+    start_url: "index.html#home", display: "standalone",
+    background_color: "#0B3B74", theme_color: "#0B3B74",
+    icons: [
+      { src: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDMyIDMyIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxyZWN0IHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgcng9IjYiIGZpbGw9IiMwQjN CNzQiIHN0cm9rZT0iI0Q0QUYzNyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iOCIgeT0iMjIiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IiNmZmYiIGZvbnQtd2VpZ2h0PSI3MDAiPuKYoTwvdGV4dD48L3N2Zz4=", sizes:"192x192", type:"image/svg+xml"},
+      { src: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgdmlld0JveD0iMCAwIDMyIDMyIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxyZWN0IHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgcng9IjYiIGZpbGw9IiMwQjNCNzQiIHN0cm9rZT0iI0Q0QUYzNyIgc3R yb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iOCIgeT0iMjIiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IiNmZmYiIGZvbnQtd2VpZ2h0PSI3MDAiPuKYoTwvdGV4dD48L3N2Zz4=", sizes:"512x512", type:"image/svg+xml", purpose:"any maskable"}
+    ]
+  };
+  const manifestBlob = new Blob([JSON.stringify(manifest)], {type:'application/json'});
+  const mlink = document.createElement('link'); mlink.rel='manifest'; mlink.href=URL.createObjectURL(manifestBlob); document.head.appendChild(mlink);
 
-/* ===== PWA: Register SW ===== */
-if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('service-worker.js').catch(console.error);});}
+  // Service Worker inline
+  const sw = `
+    const CACHE='hasseef-singlefile-v2025-01';
+    const ASSETS=['./','./index.html'];
+    self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
+    self.addEventListener('activate',e=>{e. waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))) .then(()=>self.clients.claim()))});
+    self.addEventListener('fetch',e=>{e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(resp=>{const cp=resp.clone();caches.open(CACHE).then(c=>c.put(e.request,cp));return resp}).catch(()=>caches.match('./'))))});
+  `;
+  const swUrl = URL.createObjectURL(new Blob([sw],{type:'text/javascript'}));
+  if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register(swUrl).catch(console.error);});}
+})();
 </script>
 </body>
 </html>
